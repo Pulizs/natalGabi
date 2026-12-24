@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabi e Pedro</title>
+<meta name="claude:search" content="Presente de Natal em forma de site: um embrulho que se abre com um toque, um contador de tempo juntos, a história do casal em fotos e um álbum de figurinhas com pacotinhos para abrir e colar. Quando o álbum fica completo, aparece uma carta. Visual rosa e vermelho, estilo adesivo.">
+<style>
+@font-face{font-family:Shrikhand;src:url(fontes/shrikhand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fontes/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--rosa:#ffc1d3;--claro:#ffe6ed;--verm:#cf1f3c;--vinho:#4b0c20;--verde:#12603f;--branco:#fff;
+--papel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' fill='none' stroke='%23ffa9c0' stroke-width='4' stroke-linecap='round'%3E%3Cg transform='rotate(-12 40 40)'%3E%3Cpath d='M26 28v5M52 28v5M22 45q17 14 34 0'/%3E%3Cpath d='M38 52v7a6.500 6.500 0 0 0 13 0v-10z' fill='%23ffa9c0'/%3E%3C/g%3E%3Cpath transform='translate(94 88) rotate(10)' fill='%23ffa9c0' d='M16 28C-8 10 6-6 16 6C26-6 40 10 16 28z'/%3E%3Cpath d='M112 26v10M107 31h10M28 112v10M23 117h10'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--rosa);color:var(--vinho);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,6vw,56px)}
+p{margin:0;text-wrap:pretty}img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:4px solid var(--verde);outline-offset:4px}
+.w{max-width:1080px;margin:auto;padding-inline:20px}
+.adesivo{background:#fff;padding:8px;border-radius:14px;box-shadow:0 2px 3px #4b0c2040,0 12px 26px -10px #4b0c2066}
+.adesivo img{width:100%;border-radius:8px}
+.btn{background:var(--verm);color:#fff;font-weight:700;border-radius:999px;padding:12px 24px;min-height:48px}
+.btn:hover{background:var(--vinho)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ EMBRULHO ============ -->
+<style>
+#presente{position:fixed;inset:0;z-index:50;width:100%;display:block;overflow:hidden}
+#presente:focus-visible{outline-offset:-10px;outline-color:#fff}
+.papel{position:absolute;inset-block:0;width:50.2%;background:var(--verm) var(--papel);transition:transform 1s .45s cubic-bezier(.7,0,.25,1)}
+.papel.e{left:0;background-position:right 40px top 20px}.papel.d{right:0;background-position:left 40px top 60px}
+.fita{position:absolute;background:var(--claro);box-shadow:0 0 14px #4b0c2059;transition:transform .55s .15s ease-in}
+.fita::after{content:"";position:absolute;inset:0}
+.fita.v{inset-block:0;left:50%;width:58px;margin-left:-29px}.fita.v::after{border-inline:5px solid var(--rosa);inset-inline:7px}
+.fita.h{inset-inline:0;top:40%;height:58px;margin-top:-29px}.fita.h::after{border-block:5px solid var(--rosa);inset-block:7px}
+.laco{position:absolute;left:50%;top:40%;width:min(300px,72vw);translate:-50% -52%;filter:drop-shadow(0 8px 8px #4b0c2066);transition:transform .5s ease-in,opacity .4s .1s}
+.tag{position:absolute;left:50%;top:calc(40% + 92px);translate:-50% 0;rotate:-4deg;width:min(290px,80vw);background:#fff;color:var(--vinho);border-radius:16px;padding:32px 22px 20px;text-align:center;box-shadow:0 10px 24px -6px #4b0c2099;transition:transform .6s ease-in,opacity .5s}
+.tag::before{content:"";position:absolute;top:11px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--verm)}
+.tag b{display:block;font:400 34px/1.1 Shrikhand,Georgia,serif;color:var(--verm)}
+.tag span{display:block}.tag .toque{margin-top:14px;background:var(--verm);color:#fff;font-weight:700;border-radius:99px;padding:11px}
+.abrindo .e{transform:translateX(-104%) rotate(-5deg)}.abrindo .d{transform:translateX(104%) rotate(5deg)}
+.abrindo .v{transform:translateY(-110%)}.abrindo .h{transform:translateX(110%)}
+.abrindo .laco{transform:scale(1.35) rotate(14deg);opacity:0}.abrindo .tag{transform:translateY(70vh) rotate(16deg);opacity:0}
+@media(max-height:560px){.fita.h,.laco{top:26%}.tag{top:calc(26% + 60px)}}
+</style>
+<button id="presente" aria-label="Para Gabi, de Pedro. Abrir o presente">
+  <span class="papel e"></span><span class="papel d"></span><span class="fita h"></span><span class="fita v"></span>
+  <svg class="laco" viewBox="0 0 300 190" aria-hidden="true">
+    <path d="M138 100L84 186l30-8 14 12 34-84zM162 100l54 86-30-8-14 12-34-84z" fill="#ffc1d3"/>
+    <path d="M150 92C104 6 14 4 12 62c-2 56 88 62 138 30z" fill="#ffe6ed"/><path d="M150 92C196 6 286 4 288 62c2 56-88 62-138 30z" fill="#ffe6ed"/>
+    <path d="M144 90C108 44 48 34 46 64c-1 28 58 36 98 26zM156 90c36-46 96-56 98-26 1 28-58 36-98 26z" fill="#f58fae"/>
+    <rect x="124" y="66" width="52" height="50" rx="16" fill="#fff"/><path d="M138 72q-5 18 0 38M162 72q5 18 0 38" stroke="#ffc1d3" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </svg>
+  <span class="tag"><span>Para</span><b>Gabi</b><span>com amor, Pedro</span><span class="toque">Toque para abrir</span></span>
+</button>
+
+<div id="site">
+<!-- ============ INÍCIO ============ -->
+<style>
+nav{position:sticky;top:0;z-index:10;background:var(--rosa);border-bottom:2px solid #fff}
+nav .w{display:flex;align-items:center;gap:4px;min-height:60px}
+nav a{color:inherit;text-decoration:none;font-weight:600;padding:10px 11px;border-radius:99px;white-space:nowrap}nav a:hover{background:#fff}
+nav .logo{margin-right:auto;font:400 23px Shrikhand,serif;color:var(--verm);padding-left:0}nav .logo:hover{background:none}
+#inicio{padding-block:28px 72px}
+.capa{position:relative;max-width:900px;margin:auto}
+.capa .adesivo{rotate:-1.5deg;width:100%}
+.capa img{aspect-ratio:16/9;object-fit:cover;object-position:62% 50%}
+h1{position:relative;font-size:clamp(50px,11.5vw,116px);line-height:.95;color:var(--verm);-webkit-text-stroke:14px #fff;paint-order:stroke fill;filter:drop-shadow(0 4px 4px #4b0c2040);text-align:center;margin-top:-.62em;rotate:-3deg}
+.oi{max-width:33em;margin:26px auto 0;text-align:center;font-size:19px}
+.tempo{margin-top:44px;text-align:center}
+.tempo p{font-weight:600}
+#contador{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px;margin-top:8px;font-variant-numeric:tabular-nums}
+#contador b{display:block;font:400 clamp(44px,8vw,76px)/1.1 Shrikhand,serif;color:var(--verm);min-width:1.25em}
+@media(max-width:600px){.capa img{aspect-ratio:4/3.600}h1{-webkit-text-stroke-width:10px}#contador{flex-wrap:nowrap;gap:0;justify-content:space-between}#contador span{flex:1;font-size:14px}#contador b{font-size:clamp(30px,9.5vw,44px);min-width:0}nav a{padding-inline:9px;font-size:16px}}
+</style>
+<nav aria-label="Seções"><div class="w"><a class="logo" href="#inicio">G &amp; P</a><a href="#historia">História</a><a href="#album">Álbum</a></div></nav>
+<header id="inicio"><div class="w">
+  <div class="capa">
+    <button class="adesivo ver" data-legenda="A foto que a gente ama"><img src="fotos/foto-que-amamos.jpg" alt="Gabi abraçando Pedro por trás, só com os olhos aparecendo, e ele de língua pra fora"></button>
+    <h1>Feliz Natal, Gabi!</h1>
+  </div>
+  <!-- [EDITAR] Mensagem de abertura -->
+  <p class="oi">Fiz este lugar para guardar um pouquinho da nossa história e de tudo o que ainda vamos viver juntos.</p>
+  <div class="tempo"><p>Desde o seu primeiro “Oii” já se passaram</p><div id="contador" role="timer" aria-live="off"></div></div>
+</div></header>
+
+<!-- ============ HISTÓRIA ============ -->
+<style>
+#historia{background:var(--verm);color:#fff;padding-block:76px 90px}
+.linha{position:relative;margin-top:52px;display:grid;gap:72px}
+.linha::before{content:"";position:absolute;inset-block:-24px -90px;left:50%;width:40px;margin-left:-20px;background:var(--claro);box-shadow:inset 7px 0 var(--claro),inset -7px 0 var(--claro),inset 12px 0 var(--rosa),inset -12px 0 var(--rosa)}
+.marco{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:110px;align-items:center}
+.marco:nth-child(even) .foto{order:2}
+.marco:nth-child(even) .txt{text-align:right}
+.foto{rotate:-2deg;width:100%;max-width:440px;justify-self:end;transition:rotate .25s}
+.marco:nth-child(even) .foto{rotate:2deg;justify-self:start}.foto:hover{rotate:0deg!important}
+.foto img{max-height:540px;object-fit:cover}
+.txt{font-size:18px}.txt time,.txt .quando{font-weight:700;color:var(--rosa)}
+.txt h3{font-size:clamp(30px,4vw,42px);margin:4px 0 12px}
+.vaga{border:4px dashed var(--rosa);border-radius:14px;background:#b5162f;aspect-ratio:4/3;display:grid;place-content:center;text-align:center;padding:20px;font-weight:600}
+.vaga b{font:400 60px/1.1 Shrikhand,serif}
+@media(max-width:760px){.linha{gap:60px;padding-left:44px}.linha::before{left:0;width:24px;margin:0;box-shadow:inset 4px 0 var(--claro),inset -4px 0 var(--claro),inset 7px 0 var(--rosa),inset -7px 0 var(--rosa)}
+.marco{grid-template-columns:1fr;gap:22px}.marco:nth-child(even) .foto{order:0}.marco:nth-child(even) .txt{text-align:left}.foto{justify-self:start}}
+</style>
+<section id="historia"><div class="w">
+  <h2>Como a gente chegou aqui</h2>
+  <!-- [EDITAR] Para adicionar um momento, copie um bloco <article class="marco"> inteiro -->
+  <div class="linha">
+    <article class="marco">
+      <button class="adesivo foto ver"><img src="fotos/primeira-mensagem.jpg" alt="Conversa no Tinder: Gabriela manda “Oii, tudo bem??” e Pedro elogia as tatuagens dela"></button>
+      <div class="txt"><time datetime="2026-06-26">26 de junho de 2026</time><h3>A primeira mensagem</h3><p>Eu estava desacreditado do Tinder, e se você não tivesse mandado o primeiro “Oii”, provavelmente a gente nem teria começado.</p></div>
+    </article>
+    <article class="marco">
+      <button class="adesivo foto ver"><img src="fotos/primeiro-encontro.jpg" alt="Pedro e Gabi de rosto colado, encostando as línguas"></button>
+      <div class="txt"><time datetime="2026-07-11">11 de julho de 2026</time><h3>O primeiro encontro</h3><p>Fomos ao cinema assistir Toy Story 5, e ali eu soltei o primeiro “eu te amo”.</p></div>
+    </article>
+    <article class="marco">
+      <button class="adesivo foto ver"><img src="fotos/conheceu-meus-pais.jpg" alt="Gabi no carro, escondendo metade do rosto com a mão e mostrando o relógio e a pulseira"></button>
+      <div class="txt"><time datetime="2026-08-09">9 de agosto de 2026</time><h3>Você conheceu meus pais</h3><p>Aquele dia você estava muito nervosa, mas deu tudo certo: meus pais e a Luiza amaram você.</p></div>
+    </article>
+    <article class="marco">
+      <button class="adesivo foto ver"><img src="fotos/alianca-praia.jpg" alt="Pedro e Gabi na praia; ela mostra a aliança no dedo"></button>
+      <!-- [EDITAR] Se quiser pôr a data: troque "Na praia" por ela -->
+      <div class="txt"><span class="quando">Na praia</span><h3>O dia da aliança</h3><p>O céu estava todo nublado e não fez diferença nenhuma. Eu te entreguei a aliança, e na foto você já está exibindo ela.</p></div>
+    </article>
+    <article class="marco">
+      <div class="vaga foto" id="reveillon"></div>
+      <div class="txt"><time datetime="2026-12-31">31 de dezembro de 2026</time><h3>Nosso primeiro Réveillon</h3><p>Este espaço está guardado para a foto da nossa primeira virada juntos.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ============ ÁLBUM ============ -->
+<style>
+#album{background:var(--claro);padding-top:76px;position:relative}
+#album .intro{max-width:36em;margin-top:14px;font-size:18px}
+#grade{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:38px;padding-bottom:44px}
+.slot{position:relative;aspect-ratio:3/4;width:100%;height:100%;border-radius:14px;border:3px dashed #e88aa5;background:var(--rosa);display:grid;place-content:center;text-align:center;font-weight:600;padding:10px}
+.slot.larga{grid-column:span 2;aspect-ratio:3/2}
+.slot .n{font:400 58px/1 Shrikhand,serif;color:#fff}
+.slot.pronta{border:3px solid var(--verm);background:#fff;animation:pulsa 1.1s infinite alternate}
+.slot.pronta .n{color:var(--verm)}
+@keyframes pulsa{to{box-shadow:0 0 0 9px #cf1f3c40}}
+.slot.colada{border:0;padding:8px;background:#fff;box-shadow:0 2px 3px #4b0c2040,0 12px 26px -10px #4b0c2066;display:block;rotate:var(--r);overflow:hidden}
+.slot.colada img{width:100%;height:100%;position:absolute;inset:0;border:8px solid #fff;border-bottom-width:46px;border-radius:14px;object-fit:cover;object-position:var(--p,50% 50%)}
+.slot .leg{position:absolute;inset:auto 8px 0;height:44px;display:grid;place-content:center;font-size:15px;line-height:1.15}
+.slot.nova{animation:cola .5s cubic-bezier(.3,1.500,.5,1)}
+@keyframes cola{from{transform:scale(1.5) rotate(9deg);opacity:0}}
+.brilho::after{content:"";position:absolute;inset:8px 8px 46px;border-radius:8px;pointer-events:none;mix-blend-mode:color-dodge;opacity:.5;background:linear-gradient(115deg,#0000 30%,#ff8ab4 42%,#8fe0ff 50%,#fff3a0 58%,#0000 70%) 0 0/300% 100%;animation:foil 4s linear infinite}
+@keyframes foil{from{background-position:150% 0}to{background-position:-50% 0}}
+#carta{grid-column:span 2;aspect-ratio:3/2;width:100%;height:100%;border-radius:14px;background:#f7a6bd;position:relative;overflow:hidden;font-weight:700;display:grid;place-content:end center;padding:18px;text-align:center}
+#carta::before{content:"";position:absolute;inset:0 0 38%;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%);opacity:.65}
+#carta svg{position:absolute;left:50%;top:60%;width:64px;translate:-50% -62%}
+#carta:disabled{cursor:default}#carta.livre{background:var(--verm);color:#fff}#carta.livre::before{background:var(--rosa);opacity:1}#carta.livre svg{animation:bate .7s infinite alternate}
+@keyframes bate{to{transform:scale(1.18)}}
+.barra{position:sticky;bottom:0;z-index:5;background:var(--vinho);color:#fff}
+.barra .w{display:flex;align-items:center;gap:16px;min-height:78px;padding-block:12px}
+.barra p{flex:1;line-height:1.3}.barra b{display:block}
+.barra .btn{flex:none}.barra .btn:hover{background:#fff;color:var(--vinho)}
+@media(max-width:760px){#grade{grid-template-columns:1fr 1fr;gap:14px}.barra .btn{padding-inline:18px}.barra p{font-size:15px}}
+</style>
+<section id="album"><div class="w">
+  <h2>Nosso álbum de figurinhas</h2>
+  <p class="intro">Abra os pacotinhos, cole cada figurinha no lugar dela e complete o álbum. Repare que em quase toda foto tem alguém de língua pra fora.</p>
+  <div id="grade"></div>
+</div>
+<div class="barra"><div class="w"><p aria-live="polite" id="status"></p><button class="btn" id="abrir"></button></div></div>
+</section>
+
+<style>
+footer{background:var(--verm) var(--papel);padding:80px 20px;text-align:center}
+footer div{display:inline-block;background:#fff;border-radius:16px;padding:20px 28px;rotate:-2deg}
+footer strong{display:block;font:400 32px/1.2 Shrikhand,serif;color:var(--verm)}
+footer button{text-decoration:underline;min-height:44px;font-size:15px}
+</style>
+<footer><div><strong>Te amo, Gabi</strong>Pedro, Natal de 2026<br><button id="zerar">Recomeçar o álbum</button></div></footer>
+</div>
+
+<!-- ============ JANELAS ============ -->
+<style>
+dialog{border:0;padding:20px;margin:auto;background:none;color:var(--vinho);max-width:100vw;max-height:100dvh;overflow:auto}
+dialog::backdrop{background:#4b0c20e6}
+#lupa{text-align:center;color:#fff}#lupa img{max-width:calc(100vw - 40px);max-height:calc(100dvh - 170px);border:8px solid #fff;border-radius:14px;margin:auto}#lupa p{margin:12px 0;font-weight:600}
+#pacote{text-align:center;color:#fff;overflow:visible}
+#pacote h3{font-size:34px;margin-bottom:22px}
+.tiradas{position:relative;display:flex;justify-content:center;align-items:center;gap:16px;min-height:270px}
+.tiradas figure{margin:0;width:min(200px,41vw);color:var(--vinho);animation:sai .6s .55s backwards cubic-bezier(.3,1.500,.5,1)}
+.tiradas figure+figure{animation-delay:.75s}.tiradas figure:nth-child(1){rotate:-4deg}.tiradas figure:nth-child(2){rotate:4deg}
+.tiradas figure img{aspect-ratio:3/4;object-fit:cover}.tiradas figcaption{padding:7px 0 2px;font-weight:600;font-size:15px;line-height:1.2;min-height:46px;display:grid;place-content:center}
+@keyframes sai{from{transform:translateY(60px) scale(.3);opacity:0}}
+.envelope{position:absolute;inset:0;margin:auto;width:180px;height:250px;pointer-events:none;animation:some .35s .6s forwards}
+.envelope i{position:absolute;inset:44px 0 0;background:var(--verm) var(--papel) center/110px;border-bottom:16px solid var(--rosa)}
+.envelope i:first-child{inset:0 0 auto;height:45px;background:var(--rosa);border:0;animation:rasga .5s .15s forwards ease-in}
+@keyframes rasga{to{transform:translate(120px,-90px) rotate(50deg);opacity:0}}@keyframes some{to{transform:translateY(90px);opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.envelope{display:none}}
+#pacote .btn{margin-top:26px}#pacote .btn:hover,#lupa .btn:hover{background:#fff;color:var(--vinho)}
+#folha>div{background:#fff;border-radius:16px;padding:clamp(26px,6vw,52px);max-width:600px;font-size:18px;line-height:1.65}
+#folha h3{font-size:40px;color:var(--verm);margin-bottom:16px}#folha p{margin-bottom:1em}#folha .ass{font:400 32px Shrikhand,serif;color:var(--verm)}
+.solta{position:fixed;z-index:99;width:30px;pointer-events:none;left:0;top:0}
+</style>
+<dialog id="lupa" aria-label="Foto ampliada"><img alt=""><p></p><button class="btn fecha">Fechar</button></dialog>
+<dialog id="pacote" aria-labelledby="tp"><h3 id="tp">Olha o que saiu!</h3><div class="tiradas"></div><button class="btn fecha">Levar para o álbum</button></dialog>
+<dialog id="folha" aria-labelledby="tf"><div>
+  <!-- [EDITAR] A CARTA. Deixe com as suas palavras! -->
+  <h3 id="tf">Gabi,</h3>
+  <p>em junho eu já tinha desistido do Tinder. Aí chegou um “Oii” seu, e quinze dias depois eu estava dizendo “eu te amo” numa sessão de Toy Story 5.</p>
+  <p>De lá pra cá você encarou meus pais morrendo de nervoso, conquistou a Luiza, me deu uma cartinha em que a gente tem 200 de PS e ganhou uma aliança na praia.</p>
+  <p>Este álbum está completo, mas ele só cabe 2026. O próximo a gente começa no Réveillon.</p>
+  <p>Feliz Natal. Te amo.</p>
+  <p class="ass">Pedro</p><button class="btn fecha">Fechar a carta</button>
+</div></dialog>
+
+<script>
+{
+/* ========== [EDITAR] CONFIGURAÇÕES ========== */
+// Hora da primeira mensagem (o print mostra 9:44 PM)
+const INICIO = new Date('2026-06-26T21:44:00-03:00');
+const REVEILLON = new Date('2026-12-31T00:00:00-03:00');
+// larga: foto deitada | pos: parte da foto que aparece | brilho: figurinha especial
+const FIGURINHAS = [
+  {id:'parque',   img:'parque-luiza',  leg:'No parque com a Luiza', pos:'50% 60%'},
+  {id:'cartinha', img:'cartinha',      leg:'A cartinha que você me deu', brilho:true},
+  {id:'lari',     img:'role-lari',     leg:'Rolezinho com a Lari', larga:true},
+  {id:'role',     img:'role-nos-dois', leg:'Rolezinho nosso', pos:'50% 55%'},
+  {id:'tatuagem', img:'tatuagem',      leg:'Canetinha na tatuagem'},
+  {id:'solzinho', img:'solzinho',      leg:'Solzinho na cara', larga:true},
+  {id:'joinha',   img:'joinha',        leg:'Joinha', pos:'50% 35%'},
+  {id:'olhos',    img:'olhos',         leg:'Nossos olhos'},
+  // Quando tiver a foto, salve em fotos/aula-de-pintura.jpg e apague as duas barras da linha abaixo:
+  // {id:'pintura', img:'aula-de-pintura', leg:'Indo pra aula de pintura com a Luiza'},
+];
+/* ============================================ */
+
+const $ = s => document.querySelector(s), calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Presente */
+const site = $('#site'), presente = $('#presente');
+site.inert = true; document.body.style.overflow = 'hidden';
+presente.onclick = () => {
+  presente.onclick = null; presente.classList.add('abrindo');
+  festa(innerWidth/2, innerHeight*.4, 26);
+  setTimeout(() => { presente.remove(); site.inert = false; document.body.style.overflow = ''; }, calmo ? 0 : 1500);
+};
+
+/* Contador (meses de calendário, não de 30 dias) */
+const cont = $('#contador');
+function contar(){
+  const a = new Date(); let m = (a.getFullYear()-INICIO.getFullYear())*12 + a.getMonth()-INICIO.getMonth();
+  const mais = n => { const d = new Date(INICIO), dia = d.getDate(); d.setDate(1); d.setMonth(d.getMonth()+n);
+    d.setDate(Math.min(dia, new Date(d.getFullYear(), d.getMonth()+1, 0).getDate())); return d; };
+  if (mais(m) > a) m--;
+  const s = Math.max(0, Math.floor((a - mais(m))/1000)), an = Math.floor(m/12), me = m%12;
+  const l = [[an,'ano','anos'],[me,'mês','meses'],[Math.floor(s/86400),'dia','dias'],[Math.floor(s/3600)%24,'hora','horas'],[Math.floor(s/60)%60,'minuto','minutos'],[s%60,'segundo','segundos']];
+  if (!an) l.shift();
+  cont.innerHTML = l.map(([n,u,p]) => `<span><b>${n}</b>${n===1?u:p}</span>`).join('');
+  const f = Math.ceil((REVEILLON - a)/864e5);
+  const t = f>1 ? `<span>faltam</span><b>${f}</b><span>dias</span>` : f===1 ? '<b>É amanhã!</b>' : f===0 ? '<b>É hoje!</b>' : '<span>Cole aqui a</span><b>nossa foto</b>';
+  if ($('#reveillon').innerHTML !== t) $('#reveillon').innerHTML = t;
+}
+contar(); setInterval(contar, 1000);
+
+/* Álbum */
+const CHAVE = 'albumGabiPedro'; let est = {tiradas:[], coladas:[]};
+try { const g = JSON.parse(localStorage.getItem(CHAVE)); if (g) for (const k of ['tiradas','coladas']) est[k] = (g[k]||[]).filter(id => FIGURINHAS.some(f => f.id===id)); } catch {}
+const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(est)); } catch {} };
+const src = f => `fotos/${f.img}.jpg`, restam = () => FIGURINHAS.filter(f => !est.tiradas.includes(f.id) && !est.coladas.includes(f.id));
+
+function desenhar(nova){
+  const fim = est.coladas.length === FIGURINHAS.length;
+  $('#grade').innerHTML = FIGURINHAS.map((f,i) => {
+    const c = `slot ${f.larga?'larga':''}`, r = [-1.5,1,-.8,1.6,-1,.8][i%6];
+    if (est.coladas.includes(f.id)) return `<button class="${c} colada ${f.brilho?'brilho':''} ${nova===f.id?'nova':''}" style="--r:${r}deg;--p:${f.pos||'50% 50%'}" data-ver="${f.id}"><img src="${src(f)}" alt=""><span class="leg">${f.leg}</span></button>`;
+    if (est.tiradas.includes(f.id)) return `<button class="${c} pronta" data-colar="${f.id}"><span class="n">${i+1}</span>Toque para colar</button>`;
+    return `<div class="${c}"><span class="n">${i+1}</span></div>`;
+  }).join('') + `<button id="carta" class="${fim?'livre':''}" ${fim?'':'disabled'}><svg viewBox="0 0 32 30" aria-hidden="true"><path fill="${fim?'#fff':'#cf1f3c'}" stroke="${fim?'#cf1f3c':'none'}" d="M16 29C-9 11 5-7 16 6C27-7 41 11 16 29z"/></svg>${fim?'Abrir a carta':'Complete o álbum para abrir a carta'}</button>`;
+  const p = Math.ceil(restam().length/2), n = est.tiradas.length;
+  $('#status').innerHTML = `<b>${est.coladas.length} de ${FIGURINHAS.length} coladas</b>${fim?'Álbum completo! Tem uma carta pra você.':n?(n>1?`${n} figurinhas esperando para colar`:'1 figurinha esperando para colar'):p>1?`${p} pacotinhos fechados`:'Último pacotinho!'}`;
+  const b = $('#abrir'); b.textContent = fim ? 'Ler a carta' : n ? 'Colar' : 'Abrir pacotinho';
+}
+const rolar = el => el?.scrollIntoView({behavior:calmo?'auto':'smooth', block:'center'});
+function colar(id, el){
+  const r = el.getBoundingClientRect();
+  est.tiradas = est.tiradas.filter(x => x!==id); est.coladas.push(id); salvar(); desenhar(id);
+  const novo = $(`[data-ver="${id}"]`); novo?.focus({preventScroll:true});
+  const fim = est.coladas.length===FIGURINHAS.length;
+  festa(r.left+r.width/2, r.top+r.height/2, fim?40:9);
+  if (fim) setTimeout(() => rolar($('#carta')), 900);
+}
+$('#abrir').onclick = () => {
+  if (est.coladas.length===FIGURINHAS.length) return $('#folha').showModal();
+  if (est.tiradas.length) { const el = $('.pronta'), r = el.getBoundingClientRect(); if (r.top<60 || r.bottom>innerHeight-70) return rolar(el); return colar(el.dataset.colar, el); }
+  const s = restam(), t = []; while (t.length<2 && s.length) t.push(s.splice(Math.floor(Math.random()*s.length),1)[0]);
+  est.tiradas.push(...t.map(f => f.id)); salvar();
+  $('.tiradas').innerHTML = t.map(f => `<figure class="adesivo"><img src="${src(f)}" alt="" style="object-position:${f.pos||'50% 50%'}"><figcaption>${f.leg}</figcaption></figure>`).join('') + '<span class="envelope"><i></i><i></i></span>';
+  $('#pacote').showModal();
+};
+$('#pacote').addEventListener('close', () => { desenhar(); rolar($('.pronta')); });
+$('#grade').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id==='carta') $('#folha').showModal();
+  else if (b.dataset.colar) colar(b.dataset.colar, b);
+  else { const f = FIGURINHAS.find(f => f.id===b.dataset.ver); ampliar(src(f), f.leg, f.leg); }
+};
+let certeza = 0;
+$('#zerar').onclick = e => {
+  if (!certeza) { e.target.textContent = 'Toque de novo para descolar tudo'; certeza = setTimeout(() => { certeza = 0; e.target.textContent = 'Recomeçar o álbum'; }, 3500); return; }
+  clearTimeout(certeza); certeza = 0; e.target.textContent = 'Recomeçar o álbum'; est = {tiradas:[], coladas:[]}; salvar(); desenhar(); $('#album').scrollIntoView();
+};
+
+/* Fotos ampliadas */
+function ampliar(s, alt, leg){ const i = $('#lupa img'); i.src = s; i.alt = alt; $('#lupa p').textContent = leg||''; $('#lupa').showModal(); }
+document.querySelectorAll('.ver').forEach(b => b.onclick = () => { const i = b.querySelector('img'); ampliar(i.src, i.alt, b.dataset.legenda || b.parentNode.querySelector('h3')?.textContent); });
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target===d || e.target.closest('.fecha')) d.close(); }));
+
+/* Corações e caretas voando */
+function festa(x, y, n){
+  if (calmo) return;
+  for (let i=0;i<n;i++){
+    const d = document.createElement('div'); d.className = 'solta';
+    const cor = ['#fff','#f4708f','#12603f','#ff9db8'][i%4];
+    d.innerHTML = i%3 ? `<svg viewBox="0 0 32 30"><path fill="${cor}" d="M16 29C-9 11 5-7 16 6C27-7 41 11 16 29z"/></svg>`
+      : '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#ffd9e3"/><path d="M10 9v4M22 9v4M7 18q9 7 18 0" stroke="#4b0c20" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M15 21v4a3.500 3.500 0 0 0 7 0v-5z" fill="#cf1f3c"/></svg>';
+    document.body.append(d);
+    const a = Math.random()*6.28, v = 90+Math.random()*(n>20?330:130);
+    d.animate([{transform:`translate(${x-15}px,${y-15}px) scale(.3)`,opacity:1},{transform:`translate(${x+Math.cos(a)*v}px,${y+Math.sin(a)*v-50}px) scale(1.100)`,opacity:1,offset:.55},{transform:`translate(${x+Math.cos(a)*v*1.1}px,${y+Math.sin(a)*v+140}px) scale(.8) rotate(90deg)`,opacity:0}],{duration:1100+Math.random()*700,easing:'cubic-bezier(.15,.7,.4,1)'}).onfinish = () => d.remove();
+  }
+}
+desenhar();
+}
+</script>
+</body>
+</html>
